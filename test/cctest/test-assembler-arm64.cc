@@ -177,11 +177,7 @@ static void InitializeVM() {
   CpuFeatures::Probe(false);
 
 #define RESET()                                                                \
-  __ Reset();                                                                  \
-  /* Reset the machine state (like simulator.ResetState()). */                 \
-  __ Msr(NZCV, xzr);                                                           \
-  __ Msr(FPCR, xzr);
-
+  __ Reset();
 
 #define START_AFTER_RESET()                                                    \
   __ SetStackPointer(csp);                                                     \
