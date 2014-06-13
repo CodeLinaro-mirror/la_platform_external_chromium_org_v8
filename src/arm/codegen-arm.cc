@@ -14,6 +14,10 @@ namespace v8 {
 namespace internal {
 
 
+// The optimized NEON memcpy seems to trigger a bug in the ARM-32 emulator.
+// See b/15591670.
+#define EMULATOR_WORKAROUND_FOR_LMP_PREVIEW
+
 #define __ masm.
 
 
@@ -80,7 +84,7 @@ UnaryMathFunction CreateExpFunction() {
 #if defined(V8_HOST_ARCH_ARM)
 OS::MemCopyUint8Function CreateMemCopyUint8Function(
     OS::MemCopyUint8Function stub) {
-#if defined(USE_SIMULATOR)
+#if defined(USE_SIMULATOR) || defined(EMULATOR_WORKAROUND_FOR_LMP_PREVIEW)
   return stub;
 #else
   if (!CpuFeatures::IsSupported(UNALIGNED_ACCESSES)) return stub;
@@ -236,7 +240,7 @@ OS::MemCopyUint8Function CreateMemCopyUint8Function(
 // Convert 8 to 16. The number of character to copy must be at least 8.
 OS::MemCopyUint16Uint8Function CreateMemCopyUint16Uint8Function(
     OS::MemCopyUint16Uint8Function stub) {
-#if defined(USE_SIMULATOR)
+#if defined(USE_SIMULATOR) || defined(EMULATOR_WORKAROUND_FOR_LMP_PREVIEW)
   return stub;
 #else
   if (!CpuFeatures::IsSupported(UNALIGNED_ACCESSES)) return stub;
