@@ -478,4 +478,6 @@ gyp_all_modules: v8_tools_gyp_v8_base_$(TARGET_$(GYP_VAR_PREFIX)ARCH)_host_gyp
 .PHONY: v8_base
 v8_base: v8_tools_gyp_v8_base_$(TARGET_$(GYP_VAR_PREFIX)ARCH)_host_gyp
 
+LOCAL_SANITIZE_RECOVER := shift-exponent
+
 include $(BUILD_HOST_STATIC_LIBRARY)
